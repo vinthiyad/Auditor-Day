@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G-TAX Consultancy Services | Expert Tax & Compliance, Chennai — Dark Mode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════════════════════════════
+   G-TAX DESIGN SYSTEM — DARK MODE
+   All colors and ALL font sizes controlled from :root
+   Change one value → updates everywhere
+═══════════════════════════════════════════════════════ */
+:root {
+  /* ── BRAND COLORS ── */
+  --p:     #2d9e5c;
+  --ph:    #3ab870;
+  --pd:    #1a6b3a;
+  --pl:    #4dcc80;
+  --pu:    rgba(45,158,92,0.13);
+  --s:     #e8b830;
+  --sh:    #d4a017;
+  --sl:    #f5cc55;
+  --su:    rgba(232,184,48,0.13);
+
+  /* ── BACKGROUNDS ── */
+  --bg:    #0a0f0c;
+  --bg2:   #0f160f;
+  --sf:    #141e16;
+  --sf2:   #1a2820;
+  --nbg:   rgba(10,15,12,0.95);
+  --ov:    rgba(45,158,92,0.08);
+
+  /* ── TEXT ── */
+  --tx:    #e8f0ea;
+  --tx2:   #8aaa90;
+  --txm:   #506055;
+  --txw:   #ffffff;
+  --txs:   #0a0f0c;
+
+  /* ── BORDERS ── */
+  --bs:    rgba(45,158,92,0.24);
+  --bd:    rgba(45,158,92,0.22);
+  --bg_:   rgba(232,184,48,0.38);
+  --bc:    rgba(255,255,255,0.07);
+
+  /* ── SHADOWS ── */
+  --sha:   rgba(0,0,0,0.28);
+  --shb:   rgba(0,0,0,0.44);
+  --shc:   rgba(0,0,0,0.60);
+  --shg:   rgba(232,184,48,0.28);
+
+  /* ── BAND (dark sections) ── */
+  --ba:    #050a06;
+  --bb:    #0a1209;
+  --bc2:   #0f1a0e;
+  --bt:    #e8f0ea;
+  --bm:    rgba(232,240,234,0.62);
+  --bb2:   rgba(232,240,234,0.10);
+  --bs2:   rgba(232,240,234,0.07);
+  --bga:   rgba(232,184,48,0.20);
+  --bgb:   rgba(232,184,48,0.10);
+
+  /* ── GOLDEN GRADIENT (nav line + marquee) ── */
+  --gold-grad: linear-gradient(90deg,
+    #c99a18 0%, #e8b830 15%, #f5cc55 30%,
+    #fde68a 45%, #fff5c0 50%,
+    #fde68a 55%, #f5cc55 70%,
+    #e8b830 85%, #c99a18 100%);
+
+  /* ═══════════════════════════════════
+     CENTRALIZED FONT SIZES
+     Change here → updates everywhere
+  ════════════════════════════════════ */
+  --fs-xs:    12px;   /* tiny labels, copyright */
+  --fs-sm:    14px;   /* secondary body, captions */
+  --fs-base:  16px;   /* base body text */
+  --fs-md:    18px;   /* card body text, sub */
+  --fs-lg:    20px;   /* nav links, section sub */
+  --fs-xl:    22px;   /* card headings, form headings */
+  --fs-2xl:   26px;   /* sub-section headings */
+  --fs-3xl:   32px;   /* section subtitles */
+  --fs-4xl:   clamp(38px,4.2vw,56px);  /* section titles */
+  --fs-hero:  clamp(50px,6vw,84px);    /* hero title */
+  --fs-stat:  clamp(60px,6.5vw,88px);  /* stats numbers */
+  --fs-label: 13px;   /* tags, badges, small caps */
+  --fs-nav:   14px;   /* navigation links */
+  --fs-logo:  24px;   /* logo text */
+  --fs-btn:   15px;   /* all buttons */
+  --fs-tag:   11px;   /* service tags */
+  --fs-step:  19px;   /* process step headings */
+  --fs-why:   18px;   /* why hexagon headings */
+  --fs-testi: 19px;   /* testimonial quote text */
+  --fs-form:  15px;   /* form inputs */
+  --fs-chat:  14px;   /* chatbot bubbles */
+  --fs-band-phone: clamp(20px,2vw,24px); /* call banner phone */
+  --fs-fi-lbl: 13.5px; /* floating service labels */
+  --fs-fi-ico: 26px;   /* floating service icons */
+  --fs-marquee: 14px;  /* marquee text */
+
+  --eased: cubic-bezier(0.165,0.84,0.44,1);
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESET + BASE
+═══════════════════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{
+  font-family:'DM Sans',sans-serif;
+  font-size:var(--fs-base);
+  background:var(--bg);color:var(--tx);
+  overflow-x:hidden;cursor:none;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+::selection{background:var(--p);color:#fff;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--p),var(--s));border-radius:3px;}
+a{color:var(--p);text-decoration:none;transition:color .22s;}
+a:hover{color:var(--ph);}
+
+/* ═══════════════════════════════════════════════════════
+   CURSOR
+═══════════════════════════════════════════════════════ */
+#cdot{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--p);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);will-change:transform;transition:width .18s,height .18s,background .18s;}
+#cring{position:fixed;width:38px;height:38px;border-radius:50%;border:2px solid var(--s);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.55;will-change:transform;transition:width .3s,height .3s,opacity .3s;}
+body.ch #cdot{width:6px;height:6px;background:var(--s);}
+body.ch #cring{width:52px;height:52px;opacity:1;border-color:var(--s);}
+
+/* ═══════════════════════════════════════════════════════
+   NAVBAR
+   Golden gradient underline border
+═══════════════════════════════════════════════════════ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:var(--nbg);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  height:68px;display:flex;align-items:center;padding:0 5%;
+  transition:height .42s var(--eased),box-shadow .42s var(--eased);
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  /* Golden gradient bottom border */
+  border-bottom:3px solid transparent;
+  background-clip:padding-box;
+}
+/* Overlay gold gradient border at bottom */
+.nav::after{
+  content:'';position:absolute;bottom:-3px;left:0;right:0;height:3px;
+  background:var(--gold-grad);
+  box-shadow:0 2px 16px rgba(212,160,23,0.50);
+}
+.nav.sc{height:58px;box-shadow:0 4px 20px var(--sha);}
+
+/* Logo */
+.nlogo{display:flex;align-items:center;text-decoration:none;cursor:none;}
+.logo-box{display:inline-flex;flex-direction:column;border:2px solid var(--s);border-radius:7px;overflow:hidden;box-shadow:0 3px 14px var(--shg);}
+.logo-green{background:var(--p);padding:6px 14px;display:flex;align-items:center;justify-content:center;}
+.logo-txt{font-family:'Bebas Neue',sans-serif;font-size:var(--fs-logo);letter-spacing:3px;color:#fff;line-height:1;}
+.logo-tag{background:var(--s);padding:2px 6px;text-align:center;font-size:6px;letter-spacing:.9px;color:#111;text-transform:uppercase;white-space:nowrap;font-weight:800;line-height:1.5;}
+
+.nsp{flex:1;}
+.nlinks{display:flex;align-items:center;gap:28px;margin-right:22px;}
+.nlinks a{font-size:var(--fs-nav);font-weight:600;color:var(--tx2);letter-spacing:.5px;text-transform:uppercase;position:relative;cursor:none;transition:color .22s;}
+.nlinks a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--gold-grad);transition:width .22s var(--eased);}
+.nlinks a:hover{color:var(--p);}
+.nlinks a:hover::after{width:100%;}
+
+.nacts{display:flex;align-items:center;gap:11px;}
+.tgl{background:none;border:none;cursor:none;font-size:22px;padding:2px 5px;line-height:1;transition:transform .22s;}
+.tgl:hover{transform:scale(1.2);}
+
+/* ── ALL BUTTONS — pill shaped ── */
+.nbtn,.btn-g,.btn-o,.btn-wh,.btn-gh,.btn-sub,.lph,.qb{
+  border-radius:50px;
+  font-size:var(--fs-btn);
+  font-family:'DM Sans',sans-serif;
+  cursor:none;
+  transition:transform .28s var(--eased),box-shadow .28s var(--eased);
+}
+.nbtn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--p),var(--ph));color:#fff;padding:9px 24px;font-weight:700;border:none;box-shadow:0 4px 14px var(--shb);}
+.nbtn:hover{color:#fff;transform:translateY(-1px);box-shadow:0 7px 22px var(--shc);}
+.btn-g{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--p),var(--ph));color:#fff;padding:14px 32px;font-weight:700;border:none;text-decoration:none;box-shadow:0 6px 20px var(--shb);}
+.btn-g:hover{color:#fff;transform:translateY(-2px);box-shadow:0 10px 28px var(--shc);}
+.btn-o{display:inline-flex;align-items:center;gap:8px;border:2.5px solid var(--s);color:var(--s);padding:13px 32px;font-weight:700;text-decoration:none;background:transparent;transition:background .28s var(--eased),color .28s var(--eased),transform .28s var(--eased);}
+.btn-o:hover{background:var(--s);color:#111;transform:translateY(-2px);}
+.btn-wh{display:inline-flex;align-items:center;gap:8px;background:var(--sf);color:var(--p);padding:14px 32px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px var(--shc);}
+.btn-wh:hover{color:var(--p);transform:translateY(-2px);box-shadow:0 10px 24px var(--shc);}
+.btn-gh{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--bb2);color:var(--bt);padding:13px 32px;font-weight:700;text-decoration:none;background:transparent;transition:background .28s,border-color .28s;}
+.btn-gh:hover{background:var(--bs2);border-color:var(--bt);color:var(--bt);}
+.btn-sub{width:100%;padding:15px;background:linear-gradient(135deg,var(--p),var(--ph));color:#fff;font-size:var(--fs-btn);font-weight:800;border:none;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 20px var(--shb);}
+.btn-sub:hover{transform:translateY(-2px);box-shadow:0 10px 28px var(--shc);}
+
+/* Hamburger */
+.hbg{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:4px;}
+.hbg span{display:block;width:22px;height:2.5px;background:var(--tx);border-radius:1px;transition:all .3s;}
+.mobnav{display:none;position:fixed;inset:0;background:var(--bg);z-index:999;padding:100px 8% 44px;flex-direction:column;transform:translateX(100%);transition:transform .42s var(--eased);}
+.mobnav.open{transform:translateX(0);}
+.mobnav a{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;color:var(--tx);border-bottom:1px solid var(--bs);padding:16px 0;display:block;cursor:none;transition:color .22s,padding-left .22s var(--eased);}
+.mobnav a:hover{color:var(--p);padding-left:12px;}
+
+/* ═══════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════ */
+.hero{min-height:100vh;padding:100px 5% 80px;margin-top:68px;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--bg);}
+.hero-glow{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 65% 55% at 76% 44%,var(--pu) 0%,transparent 65%),radial-gradient(ellipse 45% 50% at 18% 65%,var(--su) 0%,transparent 65%);}
+.hero-dots{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.022;background-image:linear-gradient(var(--tx) 1px,transparent 1px),linear-gradient(90deg,var(--tx) 1px,transparent 1px);background-size:60px 60px;}
+.hero-inner{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;width:100%;gap:44px;flex-wrap:wrap;}
+.hleft{flex:1;min-width:280px;max-width:580px;}
+
+.h-badge{display:inline-flex;align-items:center;gap:9px;background:var(--pu);border:1px solid var(--bs);padding:7px 18px;border-radius:50px;margin-bottom:28px;font-size:var(--fs-label);font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--p);opacity:0;animation:fup .8s .1s ease forwards;}
+.h-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--s);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.4}}
+
+.h-title{font-family:'Cormorant Garamond',serif;font-size:var(--fs-hero);font-weight:700;line-height:1.04;letter-spacing:-.5px;color:var(--tx);margin-bottom:20px;opacity:0;animation:fup .8s .22s ease forwards;}
+.h-title em{font-style:italic;color:var(--s);}
+.h-title .lu{color:var(--p);position:relative;display:inline-block;}
+.h-title .lu::after{content:'';position:absolute;bottom:3px;left:0;right:0;height:4px;background:var(--gold-grad);border-radius:2px;}
+
+.h-sub{font-size:var(--fs-lg);color:var(--tx2);line-height:1.74;max-width:480px;margin-bottom:36px;opacity:0;animation:fup .8s .34s ease forwards;}
+.h-acts{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fup .8s .46s ease forwards;}
+@keyframes fup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.h-stats{display:flex;gap:0;flex-wrap:wrap;margin-top:46px;opacity:0;animation:fup .8s .58s ease forwards;}
+.hstat{padding-right:30px;}
+.hstat+.hstat{padding-left:30px;border-left:1px solid var(--bd);}
+.hstat-n{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,3.5vw,46px);font-weight:700;line-height:1;color:var(--p);display:block;}
+.hstat-l{font-size:var(--fs-sm);text-transform:uppercase;letter-spacing:1.2px;color:var(--txm);margin-top:4px;}
+
+/* ── Floating services ── */
+.hright{flex-shrink:0;width:370px;position:relative;opacity:0;animation:fup .9s .35s ease forwards;}
+.fcard{background:var(--sf);border:2px solid var(--bg_);border-radius:22px;padding:30px 24px;animation:floatY 6s ease-in-out infinite;position:relative;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,0.55),0 0 35px rgba(45,158,92,0.32),0 0 55px rgba(232,184,48,0.24);}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.fcard::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(212,160,23,0.18) 0%,transparent 70%);pointer-events:none;}
+.fcard::after{content:'';position:absolute;bottom:-30px;left:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(26,107,58,0.14) 0%,transparent 70%);pointer-events:none;}
+.fcard-title{font-family:'Cormorant Garamond',serif;font-size:var(--fs-2xl);font-weight:700;color:var(--tx);text-align:center;margin-bottom:20px;border-bottom:2px solid var(--bg_);padding-bottom:14px;position:relative;z-index:1;}
+.fcard-title span{color:var(--s);}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1;}
+.fi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px 8px;min-height:92px;border-radius:14px;cursor:none;text-align:center;background:var(--sf2);border:1.5px solid var(--bc);position:relative;overflow:hidden;transition:transform .32s var(--eased),border-color .32s var(--eased),box-shadow .32s var(--eased);}
+.fi::before{content:'';position:absolute;inset:0;border-radius:14px;background:linear-gradient(135deg,rgba(26,107,58,0.20),rgba(212,160,23,0.20));opacity:0;transition:opacity .32s var(--eased);}
+.fi:hover{border-color:var(--p);transform:translateY(-3px) scale(1.04);}
+.fi:hover::before{opacity:1;}
+.fi-ico{font-size:var(--fs-fi-ico);position:relative;z-index:1;filter:drop-shadow(0 0 8px var(--s));}
+.fi-lbl{font-size:var(--fs-fi-lbl);font-weight:700;color:var(--tx);text-transform:uppercase;letter-spacing:.6px;line-height:1.2;position:relative;z-index:1;}
+@keyframes tileGlow{0%,15%{box-shadow:none;border-color:var(--bc);}20%,35%{box-shadow:0 0 18px rgba(45,158,92,0.45),0 0 10px rgba(212,160,23,0.24);border-color:var(--p);}40%,100%{box-shadow:none;border-color:var(--bc);}}
+.fi:nth-child(1){animation:tileGlow 8s 0.0s ease-in-out infinite;}
+.fi:nth-child(2){animation:tileGlow 8s 1.0s ease-in-out infinite;}
+.fi:nth-child(3){animation:tileGlow 8s 2.0s ease-in-out infinite;}
+.fi:nth-child(4){animation:tileGlow 8s 3.0s ease-in-out infinite;}
+.fi:nth-child(5){animation:tileGlow 8s 4.0s ease-in-out infinite;}
+.fi:nth-child(6){animation:tileGlow 8s 5.0s ease-in-out infinite;}
+.fi:nth-child(7){animation:tileGlow 8s 6.0s ease-in-out infinite;}
+.fi:nth-child(8){animation:tileGlow 8s 7.0s ease-in-out infinite;}
+
+/* ═══════════════════════════════════════════════════════
+   MARQUEE — golden gradient background
+═══════════════════════════════════════════════════════ */
+.belt{
+  position:relative;overflow:hidden;
+  /* Golden gradient background */
+  background:var(--gold-grad);
+  border-top:2px solid var(--sh);border-bottom:2px solid var(--sh);
+  box-shadow:0 4px 24px rgba(212,160,23,0.40);
+}
+.belt::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.08);pointer-events:none;z-index:0;}
+.belt-track{display:flex;white-space:nowrap;width:max-content;padding:13px 0;animation:beltLR 32s linear infinite;position:relative;z-index:1;}
+.belt-track:hover{animation-play-state:paused;}
+@keyframes beltLR{0%{transform:translateX(-50%)}100%{transform:translateX(0%)}}
+.bi{display:inline-flex;align-items:center;gap:10px;padding:0 24px;font-family:'DM Sans',sans-serif;font-size:var(--fs-marquee);font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:rgba(0,0,0,0.80);white-space:nowrap;}
+.bi .bd{color:var(--p);font-size:12px;font-weight:900;}
+
+/* ═══════════════════════════════════════════════════════
+   SECTION HELPERS
+═══════════════════════════════════════════════════════ */
+.slbl{font-size:var(--fs-label);font-weight:800;text-transform:uppercase;letter-spacing:3.5px;color:var(--s);margin-bottom:10px;display:block;}
+.stit{font-family:'Cormorant Garamond',serif;font-size:var(--fs-4xl);font-weight:700;line-height:1.08;color:var(--tx);margin-bottom:16px;}
+.stit em{font-style:italic;color:var(--p);}
+.ssub{font-size:var(--fs-lg);color:var(--tx2);max-width:560px;line-height:1.74;}
+.shdr{text-align:center;max-width:640px;margin:0 auto 64px;}
+.shdr .ssub{margin:0 auto;}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .78s var(--eased),transform .78s var(--eased);}
+.rv.vis{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.08s}.d2{transition-delay:.19s}.d3{transition-delay:.30s}
+.d4{transition-delay:.41s}.d5{transition-delay:.52s}
+
+/* ═══════════════════════════════════════════════════════
+   PROCESS
+═══════════════════════════════════════════════════════ */
+.process{background:var(--bg2);padding:100px 5%;overflow:hidden;}
+.psteps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:62px;position:relative;}
+.psteps::before{content:'';position:absolute;top:37px;left:12.5%;right:12.5%;height:2px;background:var(--gold-grad);opacity:.45;z-index:0;}
+.pstep{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 18px;position:relative;z-index:1;opacity:0;transform:translateY(26px);transition:opacity .7s var(--eased),transform .7s var(--eased);}
+.pstep.vis{opacity:1;transform:translateY(0);}
+.pstep:nth-child(1){transition-delay:.10s}.pstep:nth-child(2){transition-delay:.22s}.pstep:nth-child(3){transition-delay:.34s}.pstep:nth-child(4){transition-delay:.46s}
+.pnum{width:80px;height:80px;border-radius:50%;background:var(--sf);border:2px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:18px;box-shadow:0 4px 14px var(--sha);transition:all .32s var(--eased);}
+.pstep:hover .pnum{border-color:var(--s);background:linear-gradient(135deg,var(--p),var(--ph));transform:scale(1.08);box-shadow:0 8px 22px var(--shb);}
+.pstep h3{font-family:'Cormorant Garamond',serif;font-size:var(--fs-step);font-weight:700;color:var(--tx);margin-bottom:8px;}
+.pstep p{font-size:var(--fs-md);color:var(--tx2);line-height:1.65;}
+
+/* ═══════════════════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════════════════ */
+#services{padding:100px 5%;background:var(--bg);}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:62px;}
+.scard{background:var(--sf);border-radius:16px;padding:30px 28px;border:1.5px solid var(--bc);position:relative;overflow:hidden;cursor:none;transition:transform .42s var(--eased),box-shadow .42s var(--eased);}
+.scard::after{content:'';position:absolute;inset:0;border-radius:16px;background:linear-gradient(145deg,rgba(232,184,48,0.22) 0%,rgba(240,200,80,0.18) 45%,rgba(248,216,100,0.12) 100%);opacity:0;transition:opacity .42s var(--eased);pointer-events:none;}
+.scard::before{content:'';position:absolute;inset:-2px;border-radius:17px;background:var(--gold-grad);opacity:0;transition:opacity .42s var(--eased);z-index:-1;}
+.scard:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(224,122,16,0.18),0 6px 18px rgba(26,107,58,0.10);}
+.scard:hover::after,.scard:hover::before{opacity:1;}
+.sico{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px;background:var(--ov);position:relative;z-index:1;}
+.stag{display:inline-block;padding:4px 13px;border-radius:50px;font-size:var(--fs-tag);font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:11px;border:1px solid;position:relative;z-index:1;}
+.tg{background:rgba(45,158,92,0.12);color:#4dcc80;border-color:rgba(45,158,92,0.28);}
+.ty{background:rgba(232,184,48,0.12);color:#f5cc55;border-color:rgba(232,184,48,0.30);}
+.tr{background:rgba(200,50,50,0.10);color:#e87070;border-color:rgba(200,50,50,0.24);}
+.tb{background:rgba(60,120,220,0.10);color:#80aaee;border-color:rgba(60,120,220,0.25);}
+.scard h3{font-family:'Cormorant Garamond',serif;font-size:var(--fs-xl);font-weight:700;color:var(--tx);margin-bottom:8px;position:relative;z-index:1;}
+.scard p{font-size:var(--fs-md);color:var(--tx2);line-height:1.65;position:relative;z-index:1;}
+
+/* ═══════════════════════════════════════════════════════
+   STATS BAND
+═══════════════════════════════════════════════════════ */
+.sband{position:relative;overflow:hidden;padding:80px 5%;background:linear-gradient(135deg,var(--ba),var(--bb) 50%,var(--bc2));}
+.sband::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,var(--bga),transparent 58%),radial-gradient(ellipse at 80% 50%,var(--bgb),transparent 58%);pointer-events:none;}
+.sband-top{position:absolute;top:0;left:0;right:0;height:5px;background:var(--gold-grad);box-shadow:0 2px 22px rgba(232,184,48,0.70);}
+.sband-bot{position:absolute;bottom:0;left:0;right:0;height:5px;background:var(--gold-grad);box-shadow:0 -2px 22px rgba(232,184,48,0.70);}
+.srow-inner{position:relative;z-index:1;display:flex;justify-content:space-around;align-items:center;flex-wrap:nowrap;}
+.stitem{text-align:center;flex:1;padding:0 18px;opacity:0;transform:translateY(18px);transition:opacity .6s var(--eased),transform .6s var(--eased);}
+.stitem.vis{opacity:1;transform:translateY(0);}
+.stitem:nth-child(1){transition-delay:.05s}.stitem:nth-child(3){transition-delay:.18s}.stitem:nth-child(5){transition-delay:.31s}.stitem:nth-child(7){transition-delay:.44s}
+.sdiv{width:1px;height:70px;background:var(--bb2);align-self:center;flex-shrink:0;}
+.stnum{font-family:'Bebas Neue',sans-serif;font-size:var(--fs-stat);color:var(--bt);line-height:1;display:block;text-shadow:0 0 30px rgba(212,160,23,0.40);}
+.stnum::after{content:'';display:block;width:50px;height:3px;background:var(--gold-grad);border-radius:2px;margin:6px auto 0;}
+.stlbl{font-size:var(--fs-sm);text-transform:uppercase;letter-spacing:2px;color:var(--bm);margin-top:8px;}
+
+/* ═══════════════════════════════════════════════════════
+   WHY G-TAX — color only on hover
+═══════════════════════════════════════════════════════ */
+#why{padding:100px 5%;background:var(--bg2);}
+.wlayout{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center;}
+.whex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.whex{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;cursor:none;position:relative;overflow:hidden;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);background:var(--sf);transition:all .42s var(--eased);padding:20px 12px;}
+.whex:nth-child(1):hover,.whex:nth-child(5):hover{background:linear-gradient(145deg,#1a6b3a,#0e3d26);filter:drop-shadow(0 0 20px rgba(45,158,92,0.70));transform:scale(1.10);}
+.whex:nth-child(3):hover,.whex:nth-child(6):hover{background:linear-gradient(145deg,#f0c040,#d4a017);filter:drop-shadow(0 0 20px rgba(232,184,48,0.70));transform:scale(1.10);}
+.whex:nth-child(2):hover,.whex:nth-child(4):hover{background:linear-gradient(145deg,rgba(45,158,92,0.20),rgba(232,184,48,0.18));filter:drop-shadow(0 0 14px rgba(45,158,92,0.45));transform:scale(1.08);}
+.whex-ico{font-size:30px;filter:drop-shadow(0 2px 5px rgba(0,0,0,0.18));}
+.whex h4{font-family:'Cormorant Garamond',serif;font-size:var(--fs-why);font-weight:700;line-height:1.2;color:var(--tx);}
+.whex p{font-size:var(--fs-base);line-height:1.4;padding:0 4px;color:var(--tx2);}
+.whex:nth-child(1):hover h4,.whex:nth-child(5):hover h4,.whex:nth-child(1):hover p,.whex:nth-child(5):hover p{color:rgba(255,255,255,0.94);}
+.whex:nth-child(3):hover h4,.whex:nth-child(6):hover h4,.whex:nth-child(3):hover p,.whex:nth-child(6):hover p{color:rgba(17,28,20,0.92);}
+
+.cpills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+.cpill{display:flex;align-items:center;gap:7px;padding:8px 18px;border-radius:50px;border:1px solid var(--bs);background:var(--sf2);font-size:var(--fs-base);font-weight:600;color:var(--tx2);transition:all .28s var(--eased);cursor:none;}
+.cpill:hover{border-color:var(--p);color:var(--p);background:var(--pu);}
+
+/* ═══════════════════════════════════════════════════════
+   CALL BANNER
+═══════════════════════════════════════════════════════ */
+.cbanner{padding:96px 5%;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--ba),var(--bb) 44%,var(--bc2));}
+.cbanner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 50%,var(--bga),transparent 55%),radial-gradient(ellipse at 85% 50%,var(--bgb),transparent 55%);pointer-events:none;}
+.cbanner::after{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--gold-grad);box-shadow:0 2px 18px rgba(212,160,23,0.55);}
+.cbinn{position:relative;z-index:1;}
+.cbinn h2{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4.5vw,60px);font-weight:700;color:var(--bt);line-height:1.1;margin-bottom:16px;}
+.cbinn h2 em{font-style:italic;color:var(--sl);}
+.cbinn p{font-size:var(--fs-lg);color:var(--bm);max-width:460px;margin:0 auto 36px;line-height:1.65;}
+.cbbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;}
+.cbphones{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;}
+.cbph{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:none;transition:opacity .28s;}
+.cbph:hover{opacity:.82;}
+.cbph .rico{width:44px;height:44px;border-radius:50%;background:var(--bs2);border:1px solid var(--bb2);display:flex;align-items:center;justify-content:center;font-size:18px;animation:rp 2.2s infinite;}
+@keyframes rp{0%,100%{box-shadow:0 0 0 0 rgba(212,160,23,.40)}50%{box-shadow:0 0 0 13px rgba(212,160,23,0)}}
+.cbph span{font-family:'Cormorant Garamond',serif;font-size:var(--fs-band-phone);font-weight:600;color:var(--bt);}
+
+/* ═══════════════════════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════════════════════ */
+#testimonials{padding:100px 5%;background:var(--bg);}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:62px;}
+.tcard{background:var(--sf);border:1.5px solid var(--bc);border-radius:18px;padding:32px 28px;cursor:none;position:relative;overflow:hidden;transition:transform .45s var(--eased),box-shadow .45s var(--eased),border-color .45s var(--eased);}
+.tcard::before{content:'';position:absolute;inset:0;border-radius:18px;background:linear-gradient(145deg,rgba(212,160,23,0.09),rgba(26,107,58,0.07));opacity:0;transition:opacity .45s var(--eased);pointer-events:none;}
+.tcard:hover{border-color:var(--s);transform:translateY(-7px) scale(1.01);box-shadow:0 24px 58px rgba(212,160,23,0.18),0 8px 20px rgba(26,107,58,0.10);}
+.tcard:hover::before{opacity:1;}
+.topen{font-family:'Cormorant Garamond',serif;font-size:56px;line-height:.5;color:var(--s);opacity:.30;display:block;margin-bottom:11px;position:relative;z-index:1;}
+.tstars{color:var(--s);font-size:16px;letter-spacing:2px;margin-bottom:14px;position:relative;z-index:1;}
+.ttext{font-family:'Cormorant Garamond',serif;font-size:var(--fs-testi);font-style:italic;color:var(--tx);line-height:1.65;margin-bottom:22px;position:relative;z-index:1;}
+.tauth{display:flex;align-items:center;gap:13px;border-top:1px solid var(--bd);padding-top:18px;position:relative;z-index:1;}
+.tav{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:16px;flex-shrink:0;}
+.ta-a{background:linear-gradient(135deg,var(--s),var(--sh));}
+.ta-b{background:linear-gradient(135deg,var(--p),var(--ph));}
+.ta-c{background:linear-gradient(135deg,#b01820,#6a0810);}
+.tan{font-size:var(--fs-base);font-weight:700;color:var(--tx);}
+.tar{font-size:var(--fs-sm);color:var(--txm);}
+
+/* ═══════════════════════════════════════════════════════
+   LOCATIONS
+═══════════════════════════════════════════════════════ */
+#locations{padding:100px 5%;background:var(--bg2);}
+.lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:62px;}
+.lcard{background:var(--sf);border:1.5px solid var(--bc);border-radius:18px;padding:34px 30px;cursor:none;position:relative;overflow:hidden;transition:transform .45s var(--eased),box-shadow .45s var(--eased),border-color .45s var(--eased);}
+.lcard::after{content:'';position:absolute;top:0;left:0;width:5px;bottom:0;background:var(--gold-grad);border-radius:18px 0 0 18px;opacity:0;transition:opacity .38s var(--eased);}
+.lcard::before{content:'';position:absolute;inset:0;border-radius:18px;background:linear-gradient(145deg,rgba(26,107,58,0.05),rgba(212,160,23,0.04));opacity:0;transition:opacity .45s var(--eased);pointer-events:none;}
+.lcard:hover::after,.lcard:hover::before{opacity:1;}
+.lcard:hover{border-color:var(--p);box-shadow:0 24px 58px rgba(26,107,58,0.16),0 6px 18px rgba(212,160,23,0.10);transform:translateY(-6px);}
+.lcard h3{font-family:'Cormorant Garamond',serif;font-size:var(--fs-2xl);font-weight:700;color:var(--tx);margin-bottom:14px;display:flex;align-items:center;gap:10px;position:relative;z-index:1;}
+.lcard p{font-size:var(--fs-md);color:var(--tx2);line-height:1.86;position:relative;z-index:1;}
+.lph{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 20px;background:var(--sf2);border:1px solid var(--bs);border-radius:50px;font-size:var(--fs-base);font-weight:700;color:var(--p);text-decoration:none;cursor:none;position:relative;z-index:1;transition:all .35s var(--eased);}
+.lph:hover{border-color:var(--p);background:var(--pu);color:var(--p);transform:translateX(5px);}
+
+/* ═══════════════════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════════════════ */
+#contact{padding:100px 5%;background:var(--bg);}
+.cgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:start;margin-top:62px;}
+.cdet{display:flex;align-items:flex-start;gap:15px;margin-bottom:20px;padding:13px;border-radius:12px;border:1px solid transparent;cursor:none;transition:all .38s var(--eased);}
+.cdet:hover{background:var(--pu);border-color:var(--bs);transform:translateX(5px);}
+.cdet .cico{width:44px;height:44px;border-radius:11px;background:var(--pu);border:1px solid var(--bs);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:background .38s,border-color .38s;}
+.cdet:hover .cico{background:var(--p);border-color:var(--p);}
+.cdet .clbl{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:1px;color:var(--txm);font-weight:700;margin-bottom:5px;}
+.cdet a,.cdet p{font-size:var(--fs-md);color:var(--tx);text-decoration:none;line-height:1.6;transition:color .22s;}
+.cdet a:hover{color:var(--p);}
+
+.sched{background:linear-gradient(135deg,var(--ba),var(--bb));border-radius:16px;padding:26px 24px;margin-top:28px;border:1px solid var(--bb2);}
+.sched h4{font-family:'Cormorant Garamond',serif;font-size:var(--fs-2xl);color:var(--bt);margin-bottom:5px;}
+.sc-sub{font-size:var(--fs-sm);color:var(--bm);margin-bottom:17px;}
+.sched-row{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;margin:2px -12px;border-radius:8px;border-bottom:1px solid var(--bb2);color:var(--bt);font-size:var(--fs-md);cursor:none;transition:background .32s var(--eased),padding-left .32s var(--eased);}
+.sched-row:last-of-type{border:none;}
+.sched-row:hover{background:rgba(212,160,23,0.18);padding-left:18px;}
+.sched-row strong,.sched-row .closed{font-weight:700;color:var(--sl);}
+
+.cform{background:var(--sf);border:1.5px solid var(--bs);border-radius:20px;padding:40px 36px;}
+.cform h3{font-family:'Cormorant Garamond',serif;font-size:var(--fs-3xl);color:var(--tx);margin-bottom:7px;}
+.cform h3 em{font-style:italic;color:var(--s);}
+.cfsub{font-size:var(--fs-base);color:var(--txm);margin-bottom:26px;}
+.cfrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.cfg{margin-bottom:14px;}
+.cfg label{display:block;font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--tx2);margin-bottom:7px;transition:color .25s;}
+.cfg:focus-within label{color:var(--p);}
+.cfg input,.cfg select,.cfg textarea{width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--bd);background:var(--sf2);color:var(--tx);font-family:'DM Sans',sans-serif;font-size:var(--fs-form);outline:none;cursor:none;appearance:none;transition:border-color .32s var(--eased),background .32s var(--eased),box-shadow .32s var(--eased),transform .25s var(--eased);}
+.cfg input::placeholder,.cfg textarea::placeholder{color:var(--txm);}
+.cfg input:hover,.cfg select:hover,.cfg textarea:hover{border-color:var(--s);background:rgba(212,160,23,0.05);}
+.cfg input:focus,.cfg select:focus,.cfg textarea:focus{border-color:var(--p);background:var(--pu);box-shadow:0 0 0 3px rgba(26,107,58,0.12);transform:translateY(-1px);}
+.cfg textarea{height:100px;resize:vertical;}
+.cfnote{font-size:var(--fs-xs);color:var(--txm);text-align:center;margin-top:11px;}
+.fdone{display:none;text-align:center;padding:34px 0;}
+.fdone .fdi{font-size:52px;display:block;}
+.fdone h3{font-family:'Cormorant Garamond',serif;font-size:var(--fs-3xl);color:var(--p);margin:16px 0 8px;}
+.fdone p{font-size:var(--fs-md);color:var(--tx2);}
+
+/* ═══════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════ */
+footer{background:var(--bg2);border-top:2px solid;border-image:var(--gold-grad) 1;padding:64px 5% 28px;}
+.ftgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.ftlogo{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--tx);margin-bottom:10px;}
+.ftlogo span{color:var(--s);}
+.ftdesc{font-size:var(--fs-base);color:var(--tx2);line-height:1.72;max-width:270px;margin-bottom:20px;}
+.ftsoc{display:flex;gap:9px;}
+.ftsoc a{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;color:var(--tx2);font-size:14px;text-decoration:none;cursor:none;transition:all .28s var(--eased);}
+.ftsoc a:hover{background:var(--p);border-color:var(--p);color:#fff;}
+footer h5{font-size:var(--fs-xs);font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--tx);margin-bottom:18px;}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+footer ul li a{font-size:var(--fs-base);color:var(--tx2);text-decoration:none;cursor:none;transition:color .22s;}
+footer ul li a:hover{color:var(--p);}
+.ftbot{border-top:1px solid var(--bd);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.ftbot p{font-size:var(--fs-sm);color:var(--txm);}
+
+/* ═══════════════════════════════════════════════════════
+   FAB STACK
+═══════════════════════════════════════════════════════ */
+.fab-stack{position:fixed;bottom:28px;right:28px;z-index:900;display:flex;flex-direction:column;align-items:center;gap:11px;}
+.fab-c,.fab-w,.fab-ch,.fab-t{width:52px;height:52px;border-radius:50%;border:none;cursor:none;display:flex;align-items:center;justify-content:center;font-size:21px;transition:transform .28s var(--eased),box-shadow .28s var(--eased);text-decoration:none;}
+.fab-c{background:linear-gradient(135deg,var(--p),var(--ph));color:#fff;box-shadow:0 5px 18px var(--shb);animation:fabGreen 3s infinite;}
+.fab-w{background:#25D366;color:#fff;box-shadow:0 5px 18px rgba(37,211,102,.35);animation:fabWa 3s infinite;font-size:23px;}
+.fab-ch{background:linear-gradient(135deg,var(--s),var(--sh));color:#111;box-shadow:0 5px 18px var(--shg);animation:fabGold 3.5s infinite;}
+.fab-t{width:44px;height:44px;background:var(--sf);border:1.5px solid var(--bd);color:var(--tx2);font-size:16px;box-shadow:0 3px 12px var(--sha);opacity:0;transform:translateY(10px);transition:opacity .4s var(--eased),transform .4s var(--eased),border-color .28s,color .28s;}
+.fab-t.vis{opacity:1;transform:translateY(0);}
+.fab-c:hover,.fab-w:hover,.fab-ch:hover{transform:scale(1.10);}
+.fab-t:hover{border-color:var(--p);color:var(--p);transform:translateY(-2px);}
+@keyframes fabGreen{0%,100%{box-shadow:0 5px 18px var(--shb)}50%{box-shadow:0 5px 28px var(--shc),0 0 0 8px var(--pu)}}
+@keyframes fabWa{0%,100%{box-shadow:0 5px 18px rgba(37,211,102,.32)}50%{box-shadow:0 5px 28px rgba(37,211,102,.52)}}
+@keyframes fabGold{0%,100%{box-shadow:0 5px 18px var(--shg)}50%{box-shadow:0 5px 28px var(--shg),0 0 0 8px var(--su)}}
+
+/* ═══════════════════════════════════════════════════════
+   CHATBOT
+═══════════════════════════════════════════════════════ */
+.cpanel{position:fixed;bottom:206px;right:28px;z-index:900;width:334px;background:var(--sf);border:1.5px solid var(--bs);border-radius:18px;box-shadow:0 20px 60px var(--shc);display:none;flex-direction:column;overflow:hidden;transform-origin:bottom right;}
+.cpanel.open{display:flex;animation:cpIn .38s cubic-bezier(.34,1.56,.64,1);}
+@keyframes cpIn{from{transform:scale(.82) translateY(16px);opacity:0}to{transform:scale(1);opacity:1}}
+.cphead{padding:15px 18px;background:linear-gradient(135deg,var(--ba),var(--p));border-bottom:3px solid;border-image:var(--gold-grad) 1;display:flex;align-items:center;justify-content:space-between;}
+.cphl{display:flex;align-items:center;gap:9px;}
+.cpav{width:32px;height:32px;border-radius:50%;background:var(--bs2);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.cphead h4{font-size:var(--fs-chat);font-weight:700;color:var(--bt);}
+.cphead p{font-size:11px;color:var(--bm);}
+.cpcl{background:none;border:none;color:var(--bt);cursor:none;font-size:16px;opacity:.62;transition:opacity .2s;}
+.cpcl:hover{opacity:1;}
+.cpbody{padding:14px;height:270px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
+.cpmsg{display:flex;gap:7px;}
+.cpmsg.us{flex-direction:row-reverse;}
+.cpbub{padding:9px 14px;border-radius:12px;font-size:var(--fs-chat);line-height:1.52;max-width:84%;}
+.cpbub.bt{background:var(--sf2);border:1px solid var(--bc);color:var(--tx);border-radius:3px 12px 12px 12px;}
+.cpbub.us{background:linear-gradient(135deg,var(--p),var(--ph));color:#fff;border-radius:12px 3px 12px 12px;}
+.cpq{padding:0 14px 10px;display:flex;gap:7px;flex-wrap:wrap;}
+.qb{padding:5px 13px;border-radius:50px;border:1px solid var(--bs);background:var(--sf2);font-size:12px;color:var(--tx2);cursor:none;font-family:'DM Sans',sans-serif;font-weight:600;transition:all .28s var(--eased);}
+.qb:hover{border-color:var(--p);color:var(--p);background:var(--pu);}
+.cpin{padding:11px 14px;border-top:1px solid var(--bd);display:flex;gap:9px;}
+.cpin input{flex:1;padding:9px 14px;border-radius:50px;border:1.5px solid var(--bd);background:var(--sf2);color:var(--tx);font-family:'DM Sans',sans-serif;font-size:var(--fs-chat);outline:none;cursor:none;transition:border-color .22s var(--eased);}
+.cpin input::placeholder{color:var(--txm);}
+.cpin input:focus{border-color:var(--p);}
+.cpsd{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--ph));color:#fff;border:none;cursor:none;display:flex;align-items:center;justify-content:center;font-size:14px;transition:box-shadow .28s var(--eased);}
+.cpsd:hover{box-shadow:0 4px 14px var(--shb);}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+@media(max-width:768px){
+  .hero{margin-top:68px;padding-top:28px;padding-bottom:60px;min-height:auto;}
+}
+@media(max-width:1100px){
+  .sgrid{grid-template-columns:repeat(2,1fr);}
+  .ftgrid{grid-template-columns:1fr 1fr;gap:30px;}
+  .srow-inner{gap:0;}
+  .stitem{padding:0 12px;}
+  .sdiv{display:none;}
+}
+@media(max-width:860px){
+  .wlayout,.cgrid{grid-template-columns:1fr;}
+  .tgrid,.lgrid{grid-template-columns:1fr;}
+  .psteps{grid-template-columns:repeat(2,1fr);gap:28px;}
+  .psteps::before{display:none;}
+  .hright{width:100%;max-width:370px;margin:0 auto;}
+  .hero-inner{flex-direction:column;text-align:center;}
+  .hleft{max-width:100%;}
+  .h-acts,.h-stats,.h-badge{justify-content:center;}
+  .h-sub{margin-left:auto;margin-right:auto;}
+  .srow-inner{flex-wrap:wrap;}
+  .stitem{min-width:40%;}
+}
+@media(max-width:640px){
+  .nlinks,.nacts{display:none;}
+  .hbg{display:flex;}
+  .mobnav{display:flex;}
+  .sgrid{grid-template-columns:1fr;}
+  .whex-grid{grid-template-columns:repeat(2,1fr);}
+  .ftgrid{grid-template-columns:1fr;gap:22px;}
+  .psteps{grid-template-columns:1fr;}
+  .cfrow{grid-template-columns:1fr;}
+  .stitem{min-width:45%;}
+}
+</style>
+</head>
+<body>
+<div id="cdot"></div>
+<div id="cring"></div>
+
+<nav class="nav" id="nav">
+  <a href="#" class="nlogo">
+    <div class="logo-box">
+      <div class="logo-green"><div class="logo-txt">G·TAX</div></div>
+      <div class="logo-tag">expertise · solution · service</div>
+    </div>
+  </a>
+  <div class="nsp"></div>
+  <div class="nlinks">
+    <a href="#services">Services</a>
+    <a href="#why">About</a>
+    <a href="#locations">Offices</a>
+    <a href="#testimonials">Clients</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nacts">
+    <a href="#contact" class="nbtn">Book Consultation</a>
+  </div>
+  <button class="hbg" id="hbg"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobnav" id="mobnav">
+  <a href="#services" onclick="cm()">Services</a>
+  <a href="#why" onclick="cm()">About</a>
+  <a href="#locations" onclick="cm()">Offices</a>
+  <a href="#testimonials" onclick="cm()">Clients</a>
+  <a href="#contact" onclick="cm()">Contact</a>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-glow"></div><div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div class="hleft">
+      <div class="h-badge"><span class="dot"></span> ISO Certified · Trusted Tax Experts · Chennai</div>
+      <h1 class="h-title">Expert <em>Tax &</em><br>Financial<br><span class="lu">Compliance</span></h1>
+      <p class="h-sub">GST · Income Tax · Company Registration · Import–Export · Trademark — comprehensive solutions delivered at your doorstep with precision.</p>
+      <div class="h-acts">
+        <a href="#contact" class="btn-g">📅 Book Free Consultation</a>
+        <a href="tel:+919840238206" class="btn-o">📞 Call Now</a>
+      </div>
+      <div class="h-stats">
+        <div class="hstat"><span class="hstat-n" data-count="500" data-suf="+">0</span><span class="hstat-l">Happy Clients</span></div>
+        <div class="hstat"><span class="hstat-n" data-count="15" data-suf="+">0</span><span class="hstat-l">Years Exp.</span></div>
+        <div class="hstat"><span class="hstat-n" data-count="20" data-suf="+">0</span><span class="hstat-l">Services</span></div>
+        <div class="hstat"><span class="hstat-n" data-count="2" data-suf="">0</span><span class="hstat-l">Offices</span></div>
+      </div>
+    </div>
+    <div class="hright">
+      <div class="fcard">
+        <div class="fcard-title">Our <span>Services</span></div>
+        <div class="fgrid">
+          <div class="fi"><div class="fi-ico">📊</div><div class="fi-lbl">GST Filing</div></div>
+          <div class="fi"><div class="fi-ico">💼</div><div class="fi-lbl">Income Tax</div></div>
+          <div class="fi"><div class="fi-ico">🏢</div><div class="fi-lbl">Company Regn.</div></div>
+          <div class="fi"><div class="fi-ico">🌏</div><div class="fi-lbl">IE Code</div></div>
+          <div class="fi"><div class="fi-ico">™️</div><div class="fi-lbl">Trademark</div></div>
+          <div class="fi"><div class="fi-ico">📚</div><div class="fi-lbl">Accounting</div></div>
+          <div class="fi"><div class="fi-ico">🔐</div><div class="fi-lbl">Digital Sig.</div></div>
+          <div class="fi"><div class="fi-ico">🍽️</div><div class="fi-lbl">FSSAI / ISO</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="belt">
+  <div class="belt-track">
+    <span class="bi"><span class="bd">◆</span> GST Filing</span><span class="bi"><span class="bd">◆</span> Income Tax</span><span class="bi"><span class="bd">◆</span> Company Regn.</span><span class="bi"><span class="bd">◆</span> Trademark</span><span class="bi"><span class="bd">◆</span> Import Export Code</span><span class="bi"><span class="bd">◆</span> Digital Signature</span><span class="bi"><span class="bd">◆</span> FSSAI & ISO</span><span class="bi"><span class="bd">◆</span> MSME / Udyam</span><span class="bi"><span class="bd">◆</span> ROC Annual Return</span><span class="bi"><span class="bd">◆</span> Book Keeping</span><span class="bi"><span class="bd">◆</span> PF & ESI</span><span class="bi"><span class="bd">◆</span> Legal Services</span>
+    <span class="bi"><span class="bd">◆</span> GST Filing</span><span class="bi"><span class="bd">◆</span> Income Tax</span><span class="bi"><span class="bd">◆</span> Company Regn.</span><span class="bi"><span class="bd">◆</span> Trademark</span><span class="bi"><span class="bd">◆</span> Import Export Code</span><span class="bi"><span class="bd">◆</span> Digital Signature</span><span class="bi"><span class="bd">◆</span> FSSAI & ISO</span><span class="bi"><span class="bd">◆</span> MSME / Udyam</span><span class="bi"><span class="bd">◆</span> ROC Annual Return</span><span class="bi"><span class="bd">◆</span> Book Keeping</span><span class="bi"><span class="bd">◆</span> PF & ESI</span><span class="bi"><span class="bd">◆</span> Legal Services</span>
+  </div>
+</div>
+
+<div class="process" id="process">
+  <div class="rv shdr"><span class="slbl">How We Work</span><h2 class="stit">Our <em>4-Step</em> Process</h2><p class="ssub">From your first call to final delivery — seamless, stress-free compliance at every step.</p></div>
+  <div class="psteps">
+    <div class="pstep"><div class="pnum">📞</div><h3>Free Consultation</h3><p>Call or book online. We understand your needs and recommend the right service.</p></div>
+    <div class="pstep"><div class="pnum">📋</div><h3>Document Collection</h3><p>We collect documents at your doorstep or via WhatsApp. Zero hassle.</p></div>
+    <div class="pstep"><div class="pnum">⚙️</div><h3>Expert Processing</h3><p>Certified auditors file with 100% accuracy and zero penalty risk.</p></div>
+    <div class="pstep"><div class="pnum">✅</div><h3>Delivery & Support</h3><p>Receive your documents fast with ongoing compliance support.</p></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="rv shdr"><span class="slbl">What We Offer</span><h2 class="stit">Comprehensive <em>Services</em></h2><p class="ssub">20+ compliance and tax services under one roof, delivered with expertise and integrity.</p></div>
+  <div class="sgrid">
+    <div class="scard rv d1"><div class="sico">📊</div><span class="stag tg">Tax</span><h3>GST Registration & Filing</h3><p>Complete GST registration, monthly & annual returns, refunds, and assessments.</p></div>
+    <div class="scard rv d2"><div class="sico">💼</div><span class="stag ty">Tax</span><h3>Income Tax Filing</h3><p>Accurate IT returns for individuals, firms, and corporations with maximum deductions.</p></div>
+    <div class="scard rv d3"><div class="sico">🏢</div><span class="stag tr">Registration</span><h3>Company Registration</h3><p>Pvt Ltd, LLP, OPC, sole proprietorship — complete incorporation with ROC compliance.</p></div>
+    <div class="scard rv d1"><div class="sico">🌏</div><span class="stag tb">Trade</span><h3>Import & Export Code</h3><p>IEC registration, customs documentation, and complete import-export compliance.</p></div>
+    <div class="scard rv d2"><div class="sico">™️</div><span class="stag tg">IP</span><h3>Trademark Registration</h3><p>Brand protection through trademark search, filing, prosecution, and renewal.</p></div>
+    <div class="scard rv d3"><div class="sico">📚</div><span class="stag ty">Finance</span><h3>Book Keeping & Accounting</h3><p>Professional accounting, payroll, TDS, PF & ESI compliance for businesses.</p></div>
+    <div class="scard rv d1"><div class="sico">🏭</div><span class="stag tr">MSME</span><h3>SSI / MSME / Udyam</h3><p>Registration for government benefits, priority lending, and subsidies.</p></div>
+    <div class="scard rv d2"><div class="sico">🔐</div><span class="stag tb">Digital</span><h3>Digital Signature</h3><p>Class 2 & 3 DSC for MCA, GST, customs, e-tender and all online submissions.</p></div>
+    <div class="scard rv d3"><div class="sico">🍽️</div><span class="stag tg">Compliance</span><h3>FSSAI & ISO Certification</h3><p>Food safety licensing, ISO certification, and regulatory compliance.</p></div>
+  </div>
+</section>
+
+<div class="sband">
+  <div class="sband-top"></div><div class="sband-bot"></div>
+  <div class="srow-inner">
+    <div class="stitem"><span class="stnum" data-count="500" data-suf="+">0</span><div class="stlbl">Satisfied Clients</div></div>
+    <div class="sdiv"></div>
+    <div class="stitem"><span class="stnum" data-count="15" data-suf="+">0</span><div class="stlbl">Years Experience</div></div>
+    <div class="sdiv"></div>
+    <div class="stitem"><span class="stnum" data-count="20" data-suf="+">0</span><div class="stlbl">Services Offered</div></div>
+    <div class="sdiv"></div>
+    <div class="stitem"><span class="stnum" data-count="2" data-suf="">0</span><div class="stlbl">Office Locations</div></div>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wlayout">
+    <div class="rv">
+      <span class="slbl">Why G-TAX</span>
+      <h2 class="stit">The Advantage<br>You <em>Deserve</em></h2>
+      <p class="ssub">A decade of expertise across Chennai — compliance with clarity, speed, and total confidentiality.</p>
+      <div class="cpills">
+        <div class="cpill">✅ ISO Certified</div><div class="cpill">🏅 FSSAI Licensed</div>
+        <div class="cpill">🔒 Confidential</div><div class="cpill">🚀 Doorstep</div><div class="cpill">⚡ 48hr Delivery</div>
+      </div>
+    </div>
+    <div class="whex-grid rv d2">
+      <div class="whex"><div class="whex-ico">🏠</div><h4>Doorstep Service</h4><p>We come to you</p></div>
+      <div class="whex"><div class="whex-ico">⚡</div><h4>Fast Turnaround</h4><p>48-hour processing</p></div>
+      <div class="whex"><div class="whex-ico">🎯</div><h4>100% Accuracy</h4><p>Zero penalties</p></div>
+      <div class="whex"><div class="whex-ico">🔐</div><h4>Confidential</h4><p>Strict privacy</p></div>
+      <div class="whex"><div class="whex-ico">📱</div><h4>One-Stop Shop</h4><p>20+ services</p></div>
+      <div class="whex"><div class="whex-ico">💰</div><h4>Clear Pricing</h4><p>No hidden fees</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="cbanner">
+  <div class="cbinn">
+    <h2>Ready to Get <em>Compliant?</em><br>Let's Talk Today.</h2>
+    <p>Join hundreds of businesses that trust G-TAX for all compliance needs.</p>
+    <div class="cbbtns">
+      <a href="#contact" class="btn-wh">📅 Schedule Free Consultation</a>
+      <a href="mailto:mygtax@gmail.com" class="btn-gh">✉️ Send Email</a>
+    </div>
+    <div class="cbphones">
+      <a href="tel:+919840238206" class="cbph"><div class="rico">📞</div><span>+91 98402 38206</span></a>
+      <a href="tel:+919342000845" class="cbph"><div class="rico">📞</div><span>+91 93420 00845</span></a>
+      <a href="tel:+919345583906" class="cbph"><div class="rico">📞</div><span>+91 93455 83906</span></a>
+    </div>
+  </div>
+</div>
+
+<section id="testimonials">
+  <div class="rv shdr"><span class="slbl">Client Stories</span><h2 class="stit">Trusted by <em>Businesses</em></h2><p class="ssub">Real outcomes from real clients who chose G-TAX for their compliance journey.</p></div>
+  <div class="tgrid">
+    <div class="tcard rv d1"><span class="topen">"</span><div class="tstars">★★★★★</div><p class="ttext">G-TAX made our GST registration and monthly filings completely stress-free. Parthiba Sir's team is prompt, accurate, and always reachable. Highly recommend.</p><div class="tauth"><div class="tav ta-a">R</div><div><div class="tan">Ramesh K.</div><div class="tar">Director, Textile Exports, Chennai</div></div></div></div>
+    <div class="tcard rv d2"><span class="topen">"</span><div class="tstars">★★★★★</div><p class="ttext">We needed Import–Export Code and MSME registration urgently. G-TAX handled everything within 48 hours. Their doorstep service is a genuine game changer.</p><div class="tauth"><div class="tav ta-b">P</div><div><div class="tan">Priya S.</div><div class="tar">Founder, Spice Trading Co., Porur</div></div></div></div>
+    <div class="tcard rv d3"><span class="topen">"</span><div class="tstars">★★★★★</div><p class="ttext">Income tax, ROC compliance, and trademark — all handled by one expert team. The personal attention at G-TAX is truly exceptional. They go above and beyond.</p><div class="tauth"><div class="tav ta-c">A</div><div><div class="tan">Anand M.</div><div class="tar">CEO, Tech Startup, Chennai</div></div></div></div>
+  </div>
+</section>
+
+<section id="locations">
+  <div class="rv shdr"><span class="slbl">Find Us</span><h2 class="stit">Our <em>Offices</em></h2></div>
+  <div class="lgrid">
+    <div class="lcard rv d1"><h3>📍 GN Chetty Road</h3><p>Plaza Centre, Suite 245, 2nd Floor<br>129, G.N. Chetty Road<br>(Near Gemini Flyover)<br>Chennai 600006</p><a href="tel:+919840238206" class="lph">📞 +91 98402 38206</a></div>
+    <div class="lcard rv d2"><h3>📍 Porur Branch</h3><p>No. 225, 2nd Floor<br>Mount Poonamallee Trunk Road<br>Porur, Chennai – 116</p><a href="tel:+919342000845" class="lph">📞 +91 93420 00845 / 93455 83906</a></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="rv shdr"><span class="slbl">Get In Touch</span><h2 class="stit">Schedule Your<br><em>Free Consultation</em></h2></div>
+  <div class="cgrid">
+    <div class="rv">
+      <div class="cdet"><div class="cico">📞</div><div><div class="clbl">Phone</div><a href="tel:+919840238206">+91 98402 38206</a><br><a href="tel:+919342000845">+91 93420 00845</a><br><a href="tel:+919345583906">+91 93455 83906</a></div></div>
+      <div class="cdet"><div class="cico">✉️</div><div><div class="clbl">Email</div><a href="mailto:mygtax@gmail.com">mygtax@gmail.com</a><br><a href="mailto:chennaigtax@gmail.com">chennaigtax@gmail.com</a></div></div>
+      <div class="cdet"><div class="cico">🌐</div><div><div class="clbl">Website</div><a href="http://www.gtax.co.in" target="_blank">www.gtax.co.in</a></div></div>
+      <div class="sched">
+        <h4>⏰ Office Hours</h4><div class="sc-sub">Available to serve you</div>
+        <div class="sched-row"><span>Monday – Friday</span><strong>9 AM – 7 PM</strong></div>
+        <div class="sched-row"><span>Saturday</span><strong>9 AM – 4 PM</strong></div>
+        <div class="sched-row"><span>Sunday</span><span class="closed">Closed</span></div>
+      </div>
+    </div>
+    <div class="cform rv d2">
+      <div id="ffields">
+        <h3>Book a <em>Free</em> Consultation</h3>
+        <p class="cfsub">We respond within 2 hours. Your data is 100% confidential.</p>
+        <div class="cfrow">
+          <div class="cfg"><label>Name *</label><input type="text" id="fn" placeholder="Ramesh Kumar" required></div>
+          <div class="cfg"><label>Phone *</label><input type="tel" id="fp" placeholder="+91 98765 43210" required></div>
+        </div>
+        <div class="cfg"><label>Email</label><input type="email" id="fe" placeholder="you@example.com"></div>
+        <div class="cfg"><label>Service Required *</label>
+          <select id="fs"><option value="">Select a service...</option><option>GST Registration & Filing</option><option>Income Tax Filing</option><option>Company Registration</option><option>Import & Export Code</option><option>Trademark Registration</option><option>MSME / Udyam Registration</option><option>Digital Signature</option><option>FSSAI / ISO Certification</option><option>Book Keeping & Accounting</option><option>ROC Annual Return</option><option>PF & ESI</option><option>Legal Services & Appeals</option><option>Project Report</option><option>Home / Business Loan</option><option>Other / Multiple Services</option></select>
+        </div>
+        <div class="cfg"><label>Message</label><textarea id="fm" placeholder="Tell us briefly about your requirement..."></textarea></div>
+        <button class="btn-sub" onclick="subForm()"><span>Send Consultation Request</span><span>→</span></button>
+        <p class="cfnote">🔒 Confidential. We respond within 2 hours.</p>
+      </div>
+      <div class="fdone" id="fdone"><span class="fdi">✅</span><h3>Request Received!</h3><p>Our team will call you back within 2 hours.</p><br><a href="tel:+919840238206" class="btn-g" style="display:inline-flex;margin-top:12px;">📞 Call for Faster Response</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ftgrid">
+    <div><div class="ftlogo">G-<span>TAX</span> Consultancy</div><p class="ftdesc">expertise | solution | service — your trusted partner for GST, IT, company registration, trade licenses, and compliance across Chennai.</p><div class="ftsoc"><a href="mailto:mygtax@gmail.com">✉</a><a href="tel:+919840238206">📞</a><a href="https://wa.me/919840238206" target="_blank">💬</a><a href="http://www.gtax.co.in" target="_blank">🌐</a></div></div>
+    <div><h5>Core Services</h5><ul><li><a href="#services">GST Filing</a></li><li><a href="#services">Income Tax</a></li><li><a href="#services">Company Regn.</a></li><li><a href="#services">Import Export Code</a></li><li><a href="#services">Trademark</a></li></ul></div>
+    <div><h5>More Services</h5><ul><li><a href="#services">MSME / Udyam</a></li><li><a href="#services">Digital Signature</a></li><li><a href="#services">FSSAI / ISO</a></li><li><a href="#services">Book Keeping</a></li><li><a href="#services">ROC & MCA</a></li></ul></div>
+    <div><h5>Contact</h5><ul><li><a href="tel:+919840238206">+91 98402 38206</a></li><li><a href="tel:+919342000845">+91 93420 00845</a></li><li><a href="tel:+919345583906">+91 93455 83906</a></li><li><a href="mailto:mygtax@gmail.com">mygtax@gmail.com</a></li><li><a href="http://www.gtax.co.in" target="_blank">www.gtax.co.in</a></li></ul></div>
+  </div>
+  <div class="ftbot"><p>© 2025 G-TAX Consultancy Services. All rights reserved.</p><p>GST · IT Filing · IE Code · Company Regn. · ISO · FSSAI</p></div>
+</footer>
+
+<div class="fab-stack">
+  <a href="tel:+919840238206" class="fab-c" title="Call us">📞</a>
+  <a href="https://wa.me/919840238206" target="_blank" class="fab-w" title="WhatsApp">💬</a>
+  <button class="fab-ch" id="fabChat" title="Chat">🤖</button>
+  <button class="fab-t" id="fabTop" title="Back to top">↑</button>
+</div>
+
+<div class="cpanel" id="cpanel">
+  <div class="cphead"><div class="cphl"><div class="cpav">🤖</div><div><h4>G-TAX Assistant</h4><p>Usually replies instantly</p></div></div><button class="cpcl" id="cpcl">✕</button></div>
+  <div class="cpbody" id="cpbody"><div class="cpmsg"><div class="cpbub bt">👋 Welcome to <strong>G-TAX</strong>! How can I help you today?</div></div></div>
+  <div class="cpq"><button class="qb" onclick="qr('GST filing')">GST</button><button class="qb" onclick="qr('Income Tax')">Income Tax</button><button class="qb" onclick="qr('Company Registration')">Company</button><button class="qb" onclick="qr('Trademark')">Trademark</button><button class="qb" onclick="qr('Contact info')">Contact</button><button class="qb" onclick="qr('Fees')">Fees?</button></div>
+  <div class="cpin"><input type="text" id="cpinp" placeholder="Type your question..."><button class="cpsd" onclick="sendC()">➤</button></div>
+</div>
+
+<script>
+const cd=document.getElementById('cdot'),cr=document.getElementById('cring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.scard,.tcard,.whex,.lcard,.pstep,.fi,.cdet').forEach(el=>{el.addEventListener('mouseenter',()=>document.body.classList.add('ch'));el.addEventListener('mouseleave',()=>document.body.classList.remove('ch'));});
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('sc',scrollY>50);document.getElementById('fabTop').classList.toggle('vis',scrollY>500);},{passive:true});
+document.getElementById('hbg').addEventListener('click',()=>document.getElementById('mobnav').classList.toggle('open'));
+function cm(){document.getElementById('mobnav').classList.remove('open');}
+const rio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');rio.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.rv,.pstep,.stitem').forEach(e=>rio.observe(e));
+const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,tgt=parseInt(el.dataset.count),suf=el.dataset.suf||'';let st=null;(function tick(ts){if(!st)st=ts;const p=Math.min((ts-st)/1800,1),ep=1-Math.pow(1-p,3);el.textContent=Math.floor(ep*tgt)+(p===1?suf:'');if(p<1)requestAnimationFrame(tick);else el.textContent=tgt+suf;})(performance.now());cio.unobserve(el);});},{threshold:.3});
+document.querySelectorAll('[data-count]').forEach(e=>cio.observe(e));
+function subForm(){const n=document.getElementById('fn').value.trim(),p=document.getElementById('fp').value.trim(),s=document.getElementById('fs').value;if(!n||!p||!s){alert('Please fill in name, phone and select a service.');return;}document.getElementById('ffields').style.display='none';document.getElementById('fdone').style.display='block';}
+const fabChat=document.getElementById('fabChat'),cpanel=document.getElementById('cpanel'),cpbody=document.getElementById('cpbody');
+let chatOpen=false;
+fabChat.addEventListener('click',()=>{chatOpen=!chatOpen;cpanel.classList.toggle('open',chatOpen);fabChat.textContent=chatOpen?'✕':'🤖';});
+document.getElementById('cpcl').addEventListener('click',()=>{chatOpen=false;cpanel.classList.remove('open');fabChat.textContent='🤖';});
+const ans={'gst':'We handle GST registration, GSTR-1, GSTR-3B, annual returns & refunds. 📞 +91 98402 38206!','income tax':'G-TAX files IT returns with maximum deductions. Quick 48-hr turnaround!','company':'We register Pvt Ltd, LLP, OPC & sole proprietorship with full ROC compliance.','trademark':'Trademark search, filing, prosecution & renewal. Contact us today!','contact':'📞 +91 98402 38206 | ✉️ mygtax@gmail.com | 🌐 www.gtax.co.in','msme':'Udyam/MSME registration unlocks government benefits and priority lending!','import':'IEC (Import Export Code) done swiftly. Essential for international trade.','digital':'Class 2 & 3 Digital Signatures for MCA, GST, customs filings.','iso':'ISO certification and FSSAI license handled end-to-end.','fees':'Transparent pricing. Call +91 98402 38206 for a free quote!','location':'Two offices: GN Chetty Road Chennai-6 & Porur Chennai-116.','default':'Our experts can help! Call 📞 <strong>+91 98402 38206</strong> or fill the contact form. We respond within 2 hours!'};
+function getAns(m){const ml=m.toLowerCase();for(const k of Object.keys(ans)){if(k!=='default'&&ml.includes(k))return ans[k];}return ans['default'];}
+function addMsg(h,u){const d=document.createElement('div');d.className='cpmsg'+(u?' us':'');d.innerHTML=`<div class="cpbub ${u?'us':'bt'}">${h}</div>`;cpbody.appendChild(d);cpbody.scrollTop=cpbody.scrollHeight;}
+function sendC(){const i=document.getElementById('cpinp'),v=i.value.trim();if(!v)return;addMsg(v,true);i.value='';setTimeout(()=>addMsg(getAns(v),false),480);}
+function qr(t){addMsg(t,true);setTimeout(()=>addMsg(getAns(t),false),480);}
+document.getElementById('cpinp').addEventListener('keypress',e=>{if(e.key==='Enter')sendC();});
+document.getElementById('fabTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
